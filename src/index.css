@@ -1,0 +1,324 @@
+/* Base OGame Dark Theme */
+:root {
+  --bg-color: #0d101c;
+  --panel-bg: #161b2d;
+  --header-bg: #1f253a;
+  --text-primary: #e0e0e0;
+  --text-secondary: #8492a6;
+  --accent-blue: #3b82f6;
+  --accent-green: #90d659;
+  --accent-red: #ef4444;
+  --border-color: #2d3748;
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  /* Cyberpunk Background */
+  background-image: linear-gradient(rgba(13, 16, 28, 0.1), rgba(13, 16, 28, 0.2)), url('./assets/bg.png');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  min-height: 100vh;
+}
+
+/* Auth Screens */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: radial-gradient(circle at center, #242a42 0%, #000000 100%);
+}
+
+.auth-card {
+  background-color: rgba(22, 27, 45, 0.95);
+  padding: 40px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.auth-card h1 {
+  color: var(--accent-blue);
+  margin-bottom: 20px;
+  /* Removed uppercase transform */
+  letter-spacing: 2px;
+}
+
+/* Main Layout */
+.game-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background-color: #121520;
+  border-right: 1px solid #252a3a;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar h2 {
+  font-size: 1.1rem;
+  /* Removed uppercase transform */
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 20px 0;
+  margin: 0;
+  color: var(--accent-blue);
+  background: linear-gradient(180deg, #1f253a 0%, #121520 100%);
+  border-bottom: 1px solid #252a3a;
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-links li button {
+  width: 100%;
+  text-align: left;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-links li button:hover {
+  background-color: rgba(59, 130, 246, 0.05);
+  color: white;
+  padding-left: 25px;
+  /* Slight slide effect */
+}
+
+.nav-links li button.active {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: white;
+  border-left: 3px solid var(--accent-blue);
+}
+
+/* Main Content Area */
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-color);
+  position: relative;
+}
+
+/* Top Resource Bar */
+.top-bar {
+  background: #15192b;
+  border-bottom: 1px solid #252a3a;
+  padding: 8px 30px;
+  display: flex;
+  justify-content: flex-start;
+  /* Or Center for classic feel */
+  gap: 40px;
+  height: 60px;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.top-resource {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 100px;
+  position: relative;
+}
+
+/* Add colored line/dot for resource type */
+.top-resource::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 5px;
+  width: 4px;
+  height: 30px;
+  background-color: var(--text-secondary);
+  opacity: 0.5;
+}
+
+.top-resource:nth-child(1)::before {
+  background-color: #a0a0a0;
+}
+
+/* Metal */
+.top-resource:nth-child(2)::before {
+  background-color: #60a5fa;
+}
+
+/* Crystal */
+.top-resource:nth-child(3)::before {
+  background-color: #34d399;
+}
+
+/* Deut */
+.top-resource:nth-child(4)::before {
+  background-color: #fbbf24;
+}
+
+/* Energy */
+
+.top-resource .res-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.top-resource .res-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Content View */
+.content-view {
+  padding: 30px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.view-container h1 {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 15px;
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* Grid for Buildings/Ships */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.building-card {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  padding: 0;
+  /* Remove padding to use image style header if we had one */
+  display: flex;
+  flex-direction: column;
+  height: 200px;
+  transition: transform 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+.building-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-blue);
+}
+
+.building-info {
+  padding: 20px;
+  flex: 1;
+}
+
+.building-info h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--accent-blue);
+  margin-bottom: 5px;
+}
+
+.building-info .level,
+.building-info .desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.building-actions {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+}
+
+.cost {
+  font-size: 0.8rem;
+  color: #fbbf24;
+  /* Goldish for costs */
+}
+
+/* Buttons */
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 2px;
+  /* Sharper OGame style */
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.5);
+}
+
+button:disabled {
+  background-color: #334155;
+  color: #64748b;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Custom Scrollbar for Webkit */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d3748;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a5568;
+}
+
+/* Next Turn Button */
+.next-turn-btn {
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  padding: 12px 24px;
+  width: auto;
+  min-width: 200px;
+  margin: 0 auto;
+  display: block;
+}
+
+.next-turn-btn:hover {
+  background: linear-gradient(90deg, #059669 0%, #047857 100%);
+}
